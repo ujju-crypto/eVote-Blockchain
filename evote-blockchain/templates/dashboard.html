@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · eVote Blockchain{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1 class="h1">{{ election.name }}</h1>
+    <p class="muted">Choose your university and college to open the voting link.</p>
+  </section>
+
+  {% if vote %}
+    <section class="card">
+      <h2 class="h2">Your vote is recorded</h2>
+      <div class="pillrow">
+        <span class="pill">Candidate: <strong>{{ vote.candidate_name }}</strong></span>
+        <span class="pill">Symbol: <strong>{{ vote.candidate_symbol }}</strong></span>
+      </div>
+      <div class="actions">
+        <a class="btn btn--ghost" href="{{ url_for('chain') }}">View blockchain ledger</a>
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="grid2">
+    <div class="card">
+      <h2 class="h2">Present election → University</h2>
+      <div class="list">
+        {% for u in universities %}
+          <a class="list__item" href="{{ url_for('university', university_id=u.id) }}">
+            <div class="list__title">{{ u.name }}</div>
+            <div class="list__meta">Select a college</div>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="h2">How it works</h2>
+      <ol class="steps">
+        <li>Login with OTP</li>
+        <li>Select university and college</li>
+        <li>Cast vote</li>
+        <li>Vote becomes a block saved in SQLite</li>
+        <li>Blocks link together (blockchain)</li>
+      </ol>
+      <a class="btn btn--ghost" href="{{ url_for('chain') }}">Open blockchain</a>
+    </div>
+  </section>
+{% endblock %}

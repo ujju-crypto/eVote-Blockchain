@@ -1,0 +1,183 @@
+:root{
+  --bg:#0b1220;
+  --card:#0f1b33;
+  --muted:#94a3b8;
+  --text:#e5e7eb;
+  --primary:#60a5fa;
+  --border:rgba(148,163,184,.22);
+  --ok:#22c55e;
+  --bad:#ef4444;
+  --warn:#f59e0b;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue";
+  background: radial-gradient(900px 600px at 10% 0%, rgba(96,165,250,.18), transparent 60%),
+              radial-gradient(900px 600px at 90% 10%, rgba(34,197,94,.12), transparent 60%),
+              var(--bg);
+  color:var(--text);
+}
+
+/* Election photo-style background layer */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background-image:
+    linear-gradient(180deg, rgba(11,18,32,.82), rgba(11,18,32,.92)),
+    url("/static/election-photo.png"),
+    url("/static/election-bg.svg");
+  background-size: cover, cover, cover;
+  background-position: center, center, center;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  opacity: .85;
+  filter: saturate(1.05) contrast(1.05);
+}
+.container{max-width:1100px;margin:0 auto;padding:24px}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  backdrop-filter: blur(10px);
+  background: rgba(11,18,32,.72);
+  border-bottom:1px solid var(--border);
+}
+.topbar__inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{color:var(--text);text-decoration:none;font-weight:750;letter-spacing:.2px}
+.nav{display:flex;align-items:center;gap:12px}
+.nav__link{color:var(--muted);text-decoration:none}
+.nav__link:hover{color:var(--text)}
+.nav__form{margin:0}
+.footer{border-top:1px solid var(--border);margin-top:32px}
+.footer__inner{color:var(--muted);font-size:13px}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow: var(--shadow);
+  padding:22px;
+}
+.hero{padding:12px 0 10px}
+.h1{font-size:30px;margin:0 0 8px;font-weight:800}
+.h2{font-size:18px;margin:0 0 12px;font-weight:750}
+.muted{color:var(--muted);margin:0 0 14px}
+.small{font-size:13px}
+.mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+.ok{color:var(--ok)}
+.bad{color:var(--bad)}
+
+.form{display:flex;flex-direction:column;gap:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:800px){.grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:8px}
+.field__label{font-size:13px;color:var(--muted)}
+.input{
+  width:100%;
+  padding:12px 12px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background: rgba(2,6,23,.55);
+  color: var(--text);
+  outline:none;
+}
+.input:focus{border-color: rgba(96,165,250,.6); box-shadow: 0 0 0 4px rgba(96,165,250,.12);}
+
+.btn{
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid rgba(96,165,250,.45);
+  background: linear-gradient(180deg, rgba(96,165,250,.35), rgba(96,165,250,.2));
+  color:var(--text);
+  cursor:pointer;
+  font-weight:700;
+}
+.btn:hover{filter:brightness(1.1)}
+.btn--ghost{
+  border:1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+.link{color:var(--primary);text-decoration:none}
+.link:hover{text-decoration:underline}
+
+.grid2{display:grid;grid-template-columns: 1.1fr .9fr;gap:16px;margin-top:16px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+
+.list{display:flex;flex-direction:column;gap:10px}
+.list__item{
+  display:flex;flex-direction:column;gap:2px;
+  padding:12px 12px;border-radius:12px;
+  border:1px solid var(--border);
+  text-decoration:none;color:var(--text);
+  background: rgba(2,6,23,.35);
+}
+.list__item:hover{border-color: rgba(96,165,250,.4)}
+.list__title{font-weight:750}
+.list__meta{font-size:13px;color:var(--muted)}
+
+.steps{margin:0;padding-left:18px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+
+.toasts{display:flex;flex-direction:column;gap:10px;margin:10px 0 18px}
+.toast{
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background: rgba(2,6,23,.35);
+}
+.toast--success{border-color: rgba(34,197,94,.35)}
+.toast--error{border-color: rgba(239,68,68,.35)}
+
+.callout{
+  border:1px solid rgba(96,165,250,.35);
+  background: rgba(96,165,250,.08);
+  border-radius: 14px;
+  padding: 12px;
+  margin: 10px 0 14px;
+}
+.callout--warn{border-color: rgba(245,158,11,.35); background: rgba(245,158,11,.08)}
+.callout__title{font-weight:800;margin-bottom:6px}
+.otp{font-size:26px;font-weight:900;letter-spacing:3px}
+
+.pillrow{display:flex;gap:10px;flex-wrap:wrap}
+.pill{
+  border:1px solid var(--border);
+  background: rgba(2,6,23,.35);
+  border-radius:999px;
+  padding:8px 10px;
+  color: var(--muted);
+}
+.pill strong{color:var(--text)}
+
+.radios{display:flex;flex-direction:column;gap:10px}
+.radio{
+  display:flex;align-items:center;gap:10px;
+  border:1px solid var(--border);
+  background: rgba(2,6,23,.35);
+  padding:12px;border-radius:12px;
+  cursor:pointer;
+}
+.radio:hover{border-color: rgba(96,165,250,.4)}
+.radio input{accent-color: var(--primary)}
+.radio__label{display:flex;flex-direction:column;gap:2px}
+.radio__name{font-weight:800}
+.radio__meta{font-size:13px;color:var(--muted)}
+
+.breadcrumb{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin-bottom:10px}
+.breadcrumb__sep{opacity:.7}
+
+.tablewrap{overflow:auto}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th,.table td{padding:10px;border-bottom:1px solid var(--border);vertical-align:top}
+.table th{color:var(--muted);font-weight:800;text-align:left;white-space:nowrap}
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:5px 8px;border-radius:999px;
+  border:1px solid var(--border);
+  font-weight:800;font-size:12px;
+}
+.badge--ok{border-color: rgba(34,197,94,.35); color: var(--ok)}
+.badge--bad{border-color: rgba(239,68,68,.35); color: var(--bad)}

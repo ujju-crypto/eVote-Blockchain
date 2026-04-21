@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Blockchain · eVote Blockchain{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1 class="h1">Blockchain ledger</h1>
+    <p class="muted">
+      Each vote becomes a block (hash-linked). Integrity status:
+      {% if chain_ok %}<strong class="ok">OK</strong>{% else %}<strong class="bad">BROKEN</strong>{% endif %}
+    </p>
+  </section>
+
+  <section class="card">
+    <div class="tablewrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Created</th>
+            <th>Hash</th>
+            <th>Prev hash</th>
+            <th>Payload</th>
+            <th>Verify</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in blocks %}
+            <tr>
+              <td>{{ b.idx }}</td>
+              <td class="mono">{{ b.created_at }}</td>
+              <td class="mono">{{ b.hash[:14] }}…</td>
+              <td class="mono">{{ b.prev_hash[:14] }}…</td>
+              <td class="mono">{{ b.payload | tojson }}</td>
+              <td>
+                {% if b.ok %}
+                  <span class="badge badge--ok">OK</span>
+                {% else %}
+                  <span class="badge badge--bad">BAD</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

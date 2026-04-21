@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ university.name }} · eVote Blockchain{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="breadcrumb">
+      <a class="link" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <span class="breadcrumb__sep">/</span>
+      <span>{{ university.name }}</span>
+    </div>
+    <h1 class="h1">{{ university.name }}</h1>
+    <p class="muted">Different colleges → choose your college.</p>
+  </section>
+
+  <section class="card">
+    <h2 class="h2">College selection</h2>
+    <div class="list">
+      {% for c in colleges %}
+        <a class="list__item" href="{{ url_for('college_link', college_id=c.id) }}">
+          <div class="list__title">{{ c.name }}</div>
+          <div class="list__meta">Generate link (username + collegeId)</div>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

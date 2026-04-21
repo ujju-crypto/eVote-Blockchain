@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}eVote Blockchain{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="brand" href="{{ url_for('dashboard') }}">eVote Blockchain</a>
+        <nav class="nav">
+          {% if session.get('user_id') %}
+            <a class="nav__link" href="{{ url_for('chain') }}">Blockchain</a>
+            <form class="nav__form" method="post" action="{{ url_for('logout') }}">
+              <button class="btn btn--ghost" type="submit">Logout</button>
+            </form>
+          {% else %}
+            <a class="nav__link" href="{{ url_for('login') }}">Login</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="toasts">
+            {% for category, message in messages %}
+              <div class="toast toast--{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>Local demo app. DB: SQLite. Ledger: hash-linked blocks.</span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Login · eVote Blockchain{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1 class="h1">Login</h1>
+    <p class="muted">Enter username, email, and phone number. We will generate a one-time password (OTP).</p>
+
+    <form method="post" action="{{ url_for('login_post') }}" class="form">
+      <label class="field">
+        <span class="field__label">Username</span>
+        <input class="input" type="text" name="username" placeholder="yourname" required />
+      </label>
+      <div class="grid">
+        <label class="field">
+          <span class="field__label">Email</span>
+          <input class="input" type="email" name="email" placeholder="name@example.com" required />
+        </label>
+        <label class="field">
+          <span class="field__label">Phone</span>
+          <input class="input" type="tel" name="phone" placeholder="+91..." required />
+        </label>
+      </div>
+      <button class="btn" type="submit">Generate OTP</button>
+    </form>
+  </section>
+{% endblock %}

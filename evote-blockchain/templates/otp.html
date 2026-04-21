@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}OTP · eVote Blockchain{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1 class="h1">Verify OTP</h1>
+    <p class="muted">
+      OTP sent to
+      <strong>
+        {% if pending.email %}{{ pending.email }}{% else %}{{ pending.phone }}{% endif %}
+      </strong>
+      (valid for 5 minutes).
+    </p>
+
+    {% if dev_otp %}
+      <div class="callout">
+        <div class="callout__title">Demo OTP (shown only in dev mode)</div>
+        <div class="otp">{{ dev_otp }}</div>
+      </div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('otp_post') }}" class="form">
+      <label class="field">
+        <span class="field__label">OTP</span>
+        <input class="input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" name="code" placeholder="000000" required />
+      </label>
+      <button class="btn" type="submit">Verify & Continue</button>
+    </form>
+
+    <div class="actions">
+      <a class="link" href="{{ url_for('login') }}">Request new OTP</a>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Vote · eVote Blockchain{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="breadcrumb">
+      <a class="link" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <span class="breadcrumb__sep">/</span>
+      <span>{{ university.name }}</span>
+      <span class="breadcrumb__sep">/</span>
+      <span>{{ college.name }}</span>
+    </div>
+    <h1 class="h1">Vote</h1>
+    <p class="muted">
+      Election: <strong>{{ election.name }}</strong><br />
+      College: <strong>{{ college.name }}</strong>
+    </p>
+  </section>
+
+  <section class="card">
+    {% if already_voted %}
+      <div class="callout callout--warn">
+        <div class="callout__title">Already voted</div>
+        <div>You can only vote once in this election.</div>
+      </div>
+      <div class="actions">
+        <a class="btn btn--ghost" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+      </div>
+    {% else %}
+      <h2 class="h2">Choose a candidate</h2>
+      <form method="post" action="{{ url_for('vote_post', college_id=college.id) }}" class="form">
+        <div class="radios">
+          {% for c in candidates %}
+            <label class="radio">
+              <input type="radio" name="candidate_id" value="{{ c.id }}" required />
+              <span class="radio__label">
+                <span class="radio__name">{{ c.name }}</span>
+                <span class="radio__meta">Symbol: {{ c.symbol }}</span>
+              </span>
+            </label>
+          {% endfor %}
+        </div>
+        <button class="btn" type="submit">Submit vote</button>
+      </form>
+      <p class="muted small">After submitting, your vote is turned into a block and saved into the database ledger.</p>
+    {% endif %}
+  </section>
+{% endblock %}

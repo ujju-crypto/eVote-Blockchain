@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Voting link · eVote Blockchain{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="breadcrumb">
+      <a class="link" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <span class="breadcrumb__sep">/</span>
+      <span>{{ university.name }}</span>
+      <span class="breadcrumb__sep">/</span>
+      <span>{{ college.name }}</span>
+    </div>
+    <h1 class="h1">Voting link</h1>
+    <p class="muted">This link contains your <strong>username</strong> and the <strong>college ID</strong>.</p>
+  </section>
+
+  <section class="card">
+    <div class="pillrow">
+      <span class="pill">Username: <strong>{{ username }}</strong></span>
+      <span class="pill">College ID: <strong>{{ college.id }}</strong></span>
+    </div>
+
+    <label class="field" style="margin-top:14px">
+      <span class="field__label">Shareable link</span>
+      <input class="input mono" readonly value="{{ link_url }}" onclick="this.select()" />
+    </label>
+
+    <div class="actions">
+      <a class="btn" href="{{ link_url }}">Open link</a>
+      <a class="btn btn--ghost" href="{{ url_for('vote', college_id=college.id) }}">Go to vote page</a>
+    </div>
+
+    <p class="muted small" style="margin-top:12px">
+      If you open this link in another browser (even Tor), it will ask you to login with OTP and then open the voting page.
+    </p>
+  </section>
+{% endblock %}
